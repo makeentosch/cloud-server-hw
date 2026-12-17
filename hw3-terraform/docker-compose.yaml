@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: bookstore
+  bookstore:
+    image: jmix/jmix-bookstore
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      MAIN_DATASOURCE_URL: jdbc:postgresql://postgres/bookstore
+    ports:
+      - "8080:8080"
